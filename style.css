@@ -1,137 +1,173 @@
-/* Applies predictable sizing to every element (CSS box model). */
-* {
-    box-sizing: border-box;
-}
-
-body {
+/* General page styling */
+body 
+{
     margin: 0;
-    color: #17324d;
-    font-family: Arial, Verdana, sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-}
-
-/* PERFORMANCE: Removed background-attachment: fixed to prevent scroll repaints */
-.home-page {
-    background-image:
-        linear-gradient(
-            rgba(235, 247, 255, 0.85),
-            rgba(235, 247, 255, 0.90)
-        ),
-        url("resort.jpg");
-
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    min-height: 100vh;
+    padding: 0;
+    font-family: 'Quantico', sans-serif;
+    background-color: #f4f8fb;
 }
 
 /* Navigation bar */
-.site-nav {
-    background-color: #1769aa;
-    padding: 12px 24px;
+.site-nav 
+{
+    background-color: #208af5;
+    padding: 15px;
 }
 
-.site-nav ul {
+/* Flexbox used for layout */
+.site-nav ul 
+{
     display: flex;
     justify-content: center;
-    gap: 32px;
-    list-style: none;
+    gap: 25px;
+    list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-.site-nav a {
+.site-nav a 
+{
+    text-decoration: none;
     color: white;
     font-weight: bold;
-    text-decoration: underline;
+
+    /* Transition for smooth hover effect */
+    transition: color 0.3s ease;
 }
 
-.site-nav a:hover,
-.site-nav a:focus {
-    color: #ffe082;
-    outline: 2px solid #ffe082;
-    outline-offset: 4px;
+/* Hover effect required by lab */
+.site-nav a:hover 
+{
+    color: yellow;
 }
 
-#welcome {
-    width: 90%;
-    min-height: 110px;
-    margin: 28px auto;
+/* Header */
+h1 
+{
+    color: rgb(33, 177, 235);
+    background-color: aliceblue;
+    text-align: center;
     padding: 20px;
-    border: 3px solid #1769aa;
-    border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.96);
-    text-align: center;
+
+    /* Animation when page loads */
+    animation: fadeIn 2s ease-in;
 }
 
-h1 {
-    color: #1769aa;
-    margin: 0;
-}
-
-/* Content box */
-.content-card {
-    width: 90%;
-    max-width: 900px;
-    margin: 24px auto;
-    padding: 24px;
-    border: 2px solid #b5d8ef;
-    border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.96);
-}
-
-article p {
-    color: #17324d;
-    margin: 12px 0;
-    text-align: left;
-}
-
-/* Image styling */
-article img {
-    display: block;
-    width: 100%;
-    max-width: 650px;
-    height: auto;
-    margin: 16px auto;
-    border: 3px solid #b5d8ef;
-    border-radius: 8px;
-}
-
-footer {
-    margin-top: 28px;
-    padding: 18px;
-    background-color: #1769aa;
-    color: white;
-    text-align: center;
-}
-
-footer p {
-    margin: 0;
-}
-
-footer a {
-    color: white;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-footer a:hover,
-footer a:focus {
-    color: #ffe082;
-    outline: 2px solid #ffe082;
-    outline-offset: 4px;
-}
-
-/* Makes the website work better on smaller screens. */
-@media (max-width: 600px) {
-    .site-nav ul {
-        gap: 16px;
+/* Animation required by lab */
+@keyframes fadeIn 
+{
+    from 
+    {
+        opacity: 0;
     }
 
-    #welcome,
-    .content-card {
-        width: 94%;
-        padding: 16px;
+    to 
+    {
+        opacity: 1;
+    }
+}
+
+/* Main content */
+.content-card 
+{
+    max-width: 1000px;
+    margin: 20px auto;
+
+    /* Flexbox layout */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 20px;
+}
+
+p 
+{
+    color: rgb(33, 177, 235);
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+img 
+{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+
+    /* Smooth image hover effect */
+    transition: transform 0.4s ease;
+}
+
+img:hover 
+{
+    transform: scale(1.03);
+}
+
+/* Footer */
+footer 
+{
+    text-align: center;
+    padding: 20px;
+    background-color: aliceblue;
+}
+
+footer a 
+{
+    color: #208af5;
+}
+
+footer a:hover 
+{
+    color: darkblue;
+}
+
+/* Responsive design*/
+
+/* Mobile phones */
+@media screen and (max-width: 600px) 
+{
+    h1 
+    {
+        font-size: 24px;
+    }
+
+    p 
+    {
+        font-size: 16px;
+    }
+
+    .site-nav ul 
+    {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Tablets */
+@media screen and (min-width: 601px) and (max-width: 1024px) 
+{
+    h1 
+    {
+        font-size: 30px;
+    }
+
+    p 
+    {
+        font-size: 17px;
+    }
+}
+
+/* Desktop screens */
+@media screen and (min-width: 1025px) 
+{
+    h1 
+    {
+        font-size: 36px;
+    }
+
+    p 
+    {
+        font-size: 18px;
     }
 }
