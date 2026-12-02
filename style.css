@@ -35,7 +35,7 @@ body
     transition: color 0.3s ease;
 }
 
-/* Hover effect required by lab */
+/* Hover effect */
 .site-nav a:hover 
 {
     color: yellow;
@@ -53,7 +53,7 @@ h1
     animation: fadeIn 2s ease-in;
 }
 
-/* Animation required by lab */
+/* Animation */
 @keyframes fadeIn 
 {
     from 
@@ -170,4 +170,43 @@ footer a:hover
     {
         font-size: 18px;
     }
+}
+
+/* Contact Form Styling */
+
+form
+{
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: auto;
+}
+
+label
+{
+    color: rgb(33, 177, 235);
+    font-weight: bold;
+}
+
+input,
+textarea
+{
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input[type="submit"]
+{
+    background-color: #208af5;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover
+{
+    background-color: darkblue;
 }
